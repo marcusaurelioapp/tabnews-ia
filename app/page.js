@@ -1,11 +1,14 @@
-const nomes = ["Filipe", "Renata", "Oliver", "Lily", "Miki"];
+import Confete from "./confete";
 
 export default function Home() {
   return (
-    <ul>
-      {nomes.map((nome) => (
-        <li key={nome}>{nome}</li>
-      ))}
-    </ul>
+    <main>
+      <Confete />
+      <h1>Em construção</h1>
+      <p>
+        Estou neste momento reconstruindo este site para aprender mais sobre IA
+        e Agentes
+      </p>
+    </main>
   );
 }
