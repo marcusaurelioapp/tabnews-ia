@@ -15,9 +15,9 @@ export default function Confete() {
     if (terminou) return;
 
     // Quem pediu menos animação no sistema não recebe confete
-    // (e o chunk do react-confetti nem chega a ser baixado).
+    // (e o chunk do react-confetti nem chega a ser baixado): como o tamanho
+    // nunca é definido, o componente continua renderizando null.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setTerminou(true);
       return;
     }
 
@@ -32,7 +32,9 @@ export default function Confete() {
       });
     }
 
-    setTamanho({ largura: window.innerWidth, altura: window.innerHeight });
+    // A medida inicial também passa pelo requestAnimationFrame, para não
+    // chamar setState de forma síncrona dentro do efeito.
+    atualizarTamanho();
     window.addEventListener("resize", atualizarTamanho, { passive: true });
 
     return () => {
