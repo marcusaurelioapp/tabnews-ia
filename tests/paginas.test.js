@@ -8,7 +8,7 @@ describe("Páginas", () => {
     const html = await resposta.text();
 
     expect(resposta.status).toBe(200);
-    expect(html).toContain("Em construção");
+    expect(html).toMatch(/<h1[^>]*>Em construção<\/h1>/);
   });
 
   test("um endereço que não existe retorna 404", async () => {
