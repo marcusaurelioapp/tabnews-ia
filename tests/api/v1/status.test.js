@@ -24,9 +24,3 @@ describe("GET /api/v1/status", () => {
     );
   });
 });
-
-describe("Teste sem expect", () => {
-  test("só acessa a rota e não verifica nada", async () => {
-    await fetch(`${urlBase}/api/v1/status`);
-  });
-});
