@@ -17,6 +17,10 @@ async function esperarServidor(timeoutMs = 30_000) {
 }
 
 export default async function setup({ provide }) {
+  // O `next start` roda em modo produção e não lê o .env.development,
+  // então carregamos as credenciais do banco local aqui e o servidor as herda.
+  process.loadEnvFile(".env.development");
+
   const servidor = spawn("npx", ["next", "start", "-p", String(PORTA)], {
     stdio: "inherit",
     detached: true,
