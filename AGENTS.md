@@ -41,3 +41,13 @@ npm test              # faz o build e roda os testes (precisa do Postgres no ar)
 - A formatação é responsabilidade do Prettier (configuração padrão, em `.prettierrc`). Não ajuste estilo à mão nem adicione regras de formatação no ESLint: o `eslint-config-prettier` já desliga as que conflitam.
 - Há um hook de pre-commit (Husky + lint-staged, configurado no `package.json`) que roda `eslint --fix` e `prettier --write` nos arquivos staged. Ele corrige o que for automático e bloqueia o commit se sobrar erro; corrija o problema em vez de pular o hook com `--no-verify`.
 - Desde o Next.js 16 o comando `next lint` não existe mais; use `npm run lint`, que chama o ESLint direto (configuração em `eslint.config.mjs`).
+
+## Fluxo de trabalho (GitHub Flow)
+
+Siga o [GitHub Flow](https://docs.github.com/pt/get-started/using-github/github-flow). Nunca faça commit direto na `main`; toda alteração entra por pull request.
+
+1. Parta sempre da `main` atualizada: `git switch main && git pull --ff-only`.
+2. Crie uma branch curta e descritiva, com o tipo como prefixo: `git switch -c feat/rota-status` (ou `fix/`, `docs/`, `ci/`).
+3. Faça os commits, envie a branch com `git push -u origin <branch>` e abra o PR para a `main`.
+4. Só faça o merge com todos os checks do CI passando.
+5. Depois do merge, volte para a `main`, atualize-a e apague a branch local e a remota: `git push origin --delete <branch>` e `git branch -d <branch>`.
